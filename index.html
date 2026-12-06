@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeitmaschine Geschichte Klasse 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Idee: Cockpit einer Zeitmaschine bei Nacht. Dunkles Violettblau, Pergamentkarten für Fundstücke und Aufgaben, Bernstein als Signalfarbe. Bewusst nur ein Farbschema. Eine Spalte fürs Handy. */
+:root{color-scheme:dark;--bg:#1b1733;--panel:#272049;--line:#3d3468;--ink:#f3eedd;--muted:#b6aecf;--card:#f5ead2;--cink:#2a2238;--amber:#f2a93b;--teal:#4cc2b0;--ok:#56c985;--bad:#f08670;--disp:"Chakra Petch","Trebuchet MS",sans-serif;--body:"Lexend",Verdana,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16.5px/1.5 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.15;margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{max-width:560px;margin:0 auto;padding:0 16px 48px}
+.top{padding:26px 0 4px}.eye{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+.top h1{font-size:2rem}.cd{display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:8px;background:var(--amber);color:#2a1c05;font-weight:600;font-size:.92rem}
+.shelf{margin:18px 0 4px;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}.shelf p{margin:0 0 8px;font-size:.86rem;color:var(--muted)}
+.finds{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.finds svg{width:100%;height:auto;display:block}.find{stroke:#5a4f86;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.find.got{stroke:var(--amber);fill:rgba(242,169,59,.22)}
+.sec{margin-top:26px}.sec h2{font-size:1.08rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sec h2 small{font:600 .72rem var(--body);background:var(--teal);color:#06231f;padding:2px 8px;border-radius:99px}
+.sec>p{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.list{display:grid;gap:10px;margin-top:10px}
+.ms{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.ms svg{width:38px;height:38px}.ms b{display:block;line-height:1.25}.ms small{color:var(--muted);font-size:.8rem}.ms em{font-style:normal;font-size:.75rem;font-weight:600;color:var(--ok)}
+.ms.mk{background:transparent;border-style:dashed;grid-template-columns:1fr auto}.ms.mk b{color:var(--teal)}
+.log{display:grid;gap:8px;margin-top:10px}.log div{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:.9rem}.log span{color:var(--muted);font-variant-numeric:tabular-nums}
+.foot{margin-top:28px;font-size:.84rem;color:var(--muted)}.link{background:none;border:0;padding:0;color:var(--teal);text-decoration:underline}
+.bar{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;padding:12px 0;background:var(--bg)}
+.back{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:1.2rem;flex:none}
+.track{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--amber);transition:width .3s}
+.cnt{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.bar h1{font-size:1.2rem;flex:1}
+.merk{background:var(--card);color:var(--cink);border-radius:14px;padding:6px 16px 12px}.merk ul{padding-left:20px;margin:8px 0}.merk li{margin:7px 0}.merk p{margin:8px 0}
+.task h2{font-size:1.22rem;margin:6px 0 14px}.op{margin:0 0 10px;font-size:.88rem;background:var(--panel);border-left:4px solid var(--teal);padding:8px 12px;border-radius:8px}
+.hint{font-size:.88rem;color:var(--muted);margin:8px 0}
+.big{background:var(--card);color:var(--cink);border-radius:14px;padding:22px 16px;margin:0 0 14px;text-align:center;font:700 1.35rem/1.25 var(--disp)}
+.fig{background:var(--card);border-radius:12px;padding:8px;margin:0 0 14px}.fig svg{display:block;width:100%;height:auto}.fig svg text{fill:#2a2238;font-family:var(--body)}.fig .np{pointer-events:none}.fig [data-z]{cursor:pointer}
+[data-z].good{fill:#2fa862!important;fill-opacity:.7!important}[data-z].bad{fill:#d9523c!important;fill-opacity:.7!important}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;padding:6px 4px 2px;color:#2a2238}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.opts{display:grid;gap:10px}.opts.c2{grid-template-columns:1fr 1fr}
+.opt{position:relative;text-align:left;padding:13px 14px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--panel)}
+.c2 .opt{text-align:center;font-size:.95rem;padding:12px 8px}.duel .opt{text-align:center;font:700 1.15rem var(--disp);padding:20px 12px}
+.opt.good{border-color:var(--ok);background:#1f4a35}.opt.bad{border-color:var(--bad);background:#532a25}.opt:disabled{opacity:1;cursor:default}
+.ord{padding-right:48px}.ord[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--amber);color:#2a1c05;display:grid;place-items:center;font-weight:600;font-size:.9rem}.ord[data-n]:not([data-n=""]){border-color:var(--amber)}
+.num{display:flex;gap:10px}.num input{flex:1;min-width:0;padding:13px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font:700 1.3rem var(--disp);text-align:center}
+textarea{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--panel)}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border-radius:12px;border:0;background:var(--amber);color:#2a1c05;font-weight:600;font-size:1rem}.num .btn{width:auto;margin:0;padding:0 22px}
+.btn:disabled{opacity:.4}.btn.ghost{background:transparent;color:var(--amber);border:2px solid var(--amber)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--panel);border:2px solid var(--line)}.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}.fb p,.fb ul,.fb ol{margin:6px 0}.fb ul,.fb ol{padding-left:20px}.again{font-size:.86rem;color:var(--muted)}.rate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{text-align:center;padding-top:24px}.res .bigno{font:700 3rem var(--disp);font-variant-numeric:tabular-nums;color:var(--amber)}.res p{margin:8px 0}.res svg{width:96px;height:96px;margin:6px auto;display:block}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mc{min-height:98px;padding:6px;border-radius:12px;border:2px solid var(--line);background:var(--panel) repeating-linear-gradient(45deg,transparent 0 8px,rgba(255,255,255,.04) 8px 16px);font-size:.78rem;line-height:1.25;overflow-wrap:anywhere}
+.mc.up{background:var(--card);color:var(--cink);border-color:var(--amber);opacity:1}.mc.up.term{font:700 .95rem var(--disp)}.mc.ok{border-color:var(--ok);background:#d9efd9}
+</style>
+</head>
+<body>
+<div id="app"><div class="top"><p class="eye">Geschichte · Klasse 5 · Begegnungen mit der Vergangenheit</p><h1>Zeitmaschine Geschichte</h1></div></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],app=$('#app');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)],take=(a,n)=>shuffle(a).slice(0,n);
+let P={got:{},log:[]};try{P=Object.assign(P,JSON.parse(localStorage.getItem('geschichte5')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('geschichte5',JSON.stringify(P))}catch(e){}};
+
+/* ---------- Zeichnungen ---------- */
+const EP=[['Frühgeschichte',-4000,-3000,'#c9824a'],['Altertum/Antike',-3000,500,'#e6c34c'],['Mittelalter',500,1500,'#6f9be0'],['Neuzeit',1500,2000,'#b58be0']];
+const tx=y=>20+(y+4000)/6000*300;
+function tl(o={}){const zn=n=>o.zone==='ep'?`data-z="${n}"`:'';let s=`<path d="M4 50L20 30V70Z" fill="${o.plain?'#d9cfb8':'#c9824a'}" opacity=".5"/><path ${zn('Neuzeit')} d="M320 24L338 50L320 76Z" fill="${o.plain?'#d9cfb8':'#b58be0'}"/>`;
+ EP.forEach(([n,a,b,c])=>s+=`<rect ${zn(n)} x="${tx(a)}" y="30" width="${tx(b)-tx(a)}" height="40" fill="${o.plain?'#d9cfb8':c}" stroke="#2a2238" stroke-width=".8"/>`);
+ for(let y=-4000;y<=2000;y+=500){const x=tx(y),big=y%1000===0,h=(o.hide||[]).includes(y);s+=`<path class="np" d="M${x} ${big?23:27}V${big?77:73}" stroke="#2a2238" stroke-width="${y===0?2.6:1}"/>`;
+  if(y!==0&&(big||y>0))s+=`<text class="np" x="${x}" y="89" text-anchor="middle" font-size="9.5" font-weight="600">${h?'?':Math.abs(y)}</text>`}
+ s+=`<path class="np" d="M${tx(0)} 77V92" stroke="#2a2238"/><text class="np" x="${tx(0)}" y="103" text-anchor="middle" font-size="9.5" font-weight="600">${(o.hide||[]).includes(0)?'?':'Christi Geburt'}</text><text class="np" x="${tx(-2400)}" y="117" text-anchor="middle" font-size="9.5" font-style="italic">← Jahre vor Christus</text><text class="np" x="${tx(1100)}" y="117" text-anchor="middle" font-size="9.5" font-style="italic">nach Christus →</text>`;
+ if(o.mark!==undefined)s+=`<path class="np" d="M${tx(o.mark)-7} 5h14l-7 15Z" fill="#d9523c"/>`;
+ if(o.zone==='tick')for(let y=-4000;y<=2000;y+=500)s+=`<rect data-z="${y}" x="${tx(y)-12.5}" y="18" width="25" height="76" fill="#fff" fill-opacity="0"/>`;
+ return `<svg viewBox="0 0 340 122" role="img" aria-label="Zeitstrahl von 4000 vor Christus bis 2000 nach Christus">${s}</svg>`+(o.plain?'':`<div class="leg">${EP.map(e=>`<span><i style="background:${e[3]}"></i>${e[0]}</span>`).join('')}</div>`)}
+const FIND=[['Faustkeil','<path d="M20 5C30 14 31 28 20 35C9 28 10 14 20 5Z"/><path d="M20 12l-3 8 4 6"/>'],['Tagebuch','<path d="M10 7h18a3 3 0 0 1 3 3v23H13a3 3 0 0 1-3-3Z"/><path d="M15 14h11M15 19h11M15 24h7"/>'],['Wachstafel','<rect x="7" y="9" width="26" height="22" rx="2"/><path d="M12 15h6M12 20h14M12 25h9M20 9v22"/>'],['Sonnenuhr','<path d="M5 30A15 15 0 0 1 35 30Z"/><path d="M20 30L28 12M20 30L9 22M20 30V16M20 30L31 24"/>'],['Säule','<path d="M11 7h18v4H11ZM11 31h18v4H11ZM14 11v20M20 11v20M26 11v20"/>'],['Burg','<path d="M7 35V13h5v4h4v-4h8v4h4v-4h5v22Z"/><path d="M17 35v-8a3 3 0 0 1 6 0v8"/>'],['Sanduhr','<path d="M11 6h18M11 34h18M13 6c0 10 14 8 14 28M27 6c0 10-14 8-14 28"/>'],['Wecker','<circle cx="20" cy="21" r="12"/><path d="M20 14v7l5 3M11 31l-3 4M29 31l3 4M10 9l-4 4M30 9l4 4"/>'],['Rakete','<path d="M20 4c6 6 7 16 4 24h-8c-3-8-2-18 4-24Z"/><circle cx="20" cy="14" r="3"/><path d="M16 22l-6 6 6 0M24 22l6 6-6 0M18 31l2 5 2-5"/>']];
+const find=(i,got)=>`<svg viewBox="0 0 40 40" class="find ${got?'got':''}" role="img" aria-label="${FIND[i][0]}${got?'':' (noch nicht gefunden)'}">${FIND[i][1]}</svg>`;
+
+/* ---------- Aufgabenbausteine ---------- */
+const mc=(q,o,e,x)=>({k:'pick',q,o,a:0,e,...x});
+const tf=(q,ja,e)=>({k:'pick',q:'Stimmt das?',big:q,o:['Stimmt','Stimmt nicht'],a:ja?0:1,ns:1,cols:2,e});
+const order=(q,o,e)=>({k:'order',q,o,e}),open=(op,q,m,p)=>({k:'open',op,q,m,p});
+const num=(q,a,e,hint)=>({k:'num',q,a,e,hint});
+const OPS={Begründe:'Sage, warum etwas so ist. Ein Satz mit „weil“ hilft.',Erkläre:'Zeige den Zusammenhang so, dass jemand anderes es versteht.',Beurteile:'Prüfe die Aussage. Sage, ob sie stimmt, und begründe dein Urteil.',Vergleiche:'Nenne Gemeinsamkeiten und Unterschiede.',Vermute:'Überlege dir eine mögliche Erklärung und begründe sie.'};
+
+const QA=['Bildquelle','Schriftquelle','Überrest','mündliche Quelle','Tradition','elektronische Quelle'];
+const QE=['Bildquellen zeigen die Vergangenheit im Bild: Gemälde, Fotos, Zeichnungen.','Schriftquellen sind aufgeschriebene Texte: Briefe, Urkunden, Akten, Tagebücher.','Überreste sind Gegenstände, die übrig geblieben sind. Man nennt sie auch gegenständliche Quellen.','Mündliche Quellen werden erzählt und weitergesagt: Sagen und Lebenserinnerungen.','Traditionen sind Bräuche und Feste, die immer wieder gefeiert werden.','Elektronische Quellen sind gespeicherte Töne und Filme, zum Beispiel alte CDs.'];
+const SRC=[['Gemälde',0],['Foto vom ersten Schultag',0],['Zeichnung',0],['Porträt eines Königs',0],
+ ['Brief',1],['Urkunde',1],['Akte',1],['Tagebuch',1],['Papyrus mit Schriftzeichen',1],['Zeitungsartikel',1],['Geburtsurkunde',1],
+ ['Schwert',2],['Knochen',2],['Fossil',2],['Ruine einer Burg',2],['Werkzeug aus Stein',2],['Sonnenuhr aus Marmor',2],['Sanduhr von 1517',2],['altes Gebäude',2],
+ ['Sage',3],['Lebenserinnerungen der Oma',3],['Interview mit dem Vater',3],
+ ['Weihnachten',4],['Ostern',4],['Tag der Deutschen Einheit',4],['Dorffest',4],['Geburtstagsfeier',4],
+ ['alte CD',5],['Film',5]];
+const sortT=([t,i])=>({k:'pick',q:'Welche Quellenart ist das?',big:t,o:QA,a:i,ns:1,cols:2,fast:1,e:QE[i]});
+
+const DU=[['3000 v. Chr.','1000 v. Chr.'],['753 v. Chr.','333 v. Chr.'],['100 v. Chr.','100 n. Chr.'],['500 n. Chr.','1500 n. Chr.'],['3761 v. Chr.','753 v. Chr.'],['20 v. Chr.','10 v. Chr.'],['2000 v. Chr.','500 v. Chr.'],['1 v. Chr.','1 n. Chr.'],
+ ['Gründung Roms (753 v. Chr.)','Geburt von Jesus Christus','Rom wurde der Sage nach 753 Jahre vor Christi Geburt gegründet.'],['Mohammed wandert nach Medina aus (622 n. Chr.)','Kolumbus fährt nach Amerika (1492 n. Chr.)','Nach Christus gilt: Die kleinere Zahl ist früher.'],
+ ['Frühgeschichte','Mittelalter','Reihenfolge der Epochen: Frühgeschichte, Altertum, Mittelalter, Neuzeit.'],['Altertum','Neuzeit','Reihenfolge der Epochen: Frühgeschichte, Altertum, Mittelalter, Neuzeit.'],['Mittelalter','Neuzeit','Das Mittelalter endet um 1500. Dann beginnt die Neuzeit.'],
+ ['Erster Weltkrieg','Mondlandung','Der Erste Weltkrieg dauerte von 1914 bis 1918. Die Mondlandung war 1969.'],['Mondlandung','Öffnung der Berliner Mauer','Die Mondlandung war 1969, die Mauer wurde 1989 geöffnet.'],['Sonnenuhr aus Marmor (um 100 n. Chr.)','Sanduhr aus Portugal (ca. 1517)','Nach Christus gilt: Die kleinere Zahl ist früher.'],['Erfindung der Schrift in Ägypten','Ritter bauen Burgen','Die Schrift entstand im Altertum, Burgen wurden im Mittelalter gebaut.']];
+const duelT=([a,b,e])=>({k:'pick',q:'Was war früher?',o:[a,b],a:0,duel:1,fast:1,e:e||'Vor Christus gilt: Je größer die Zahl, desto länger ist es her. Alles vor Christus liegt vor allem nach Christus.'});
+
+const J=y=>y<0?`${-y} v. Chr.`:y?`${y} n. Chr.`:'Christi Geburt';
+const tick=(q,y,e,o={})=>({k:'line',q,f:()=>tl({zone:'tick',...o}),a:[String(y)],e,say:z=>`Du hast ${J(+z)} getippt. Die richtige Stelle ist grün.`});
+const TICK=[tick('Tippe auf Christi Geburt.',0,'Christi Geburt trennt die Jahre vor Christus von den Jahren nach Christus.',{hide:[0]}),
+ tick('Tippe auf 1000 v. Chr.',-1000,'Vor Christus zählt man von Christi Geburt aus nach links.',{hide:[-4000,-3000,-2000,-1000]}),
+ tick('Tippe auf 3000 v. Chr.',-3000,'Von Christi Geburt aus drei große Striche nach links.',{hide:[-4000,-3000,-2000,-1000]}),
+ tick('Tippe auf 500 n. Chr.',500,'Nach Christus zählt man von Christi Geburt aus nach rechts.',{hide:[500,1000,1500,2000]}),
+ tick('Tippe auf 1500 n. Chr.',1500,'Von Christi Geburt aus drei Striche nach rechts.',{hide:[500,1000,1500,2000]}),
+ tick('Tippe auf 2000 v. Chr.',-2000,'Achtung: 2000 v. Chr. liegt links von Christi Geburt, 2000 n. Chr. ganz rechts.',{hide:[-4000,-3000,-2000,-1000,2000]}),
+ tick('Wo beginnt das Altertum? Tippe auf die Jahreszahl.',-3000,'Das Altertum beginnt um 3000 v. Chr. mit den frühen Hochkulturen.',{plain:1}),
+ tick('Wo endet das Altertum und beginnt das Mittelalter?',500,'Das Mittelalter beginnt um 500 n. Chr.',{plain:1}),
+ tick('Wo beginnt die Neuzeit?',1500,'Die Neuzeit beginnt um 1500 n. Chr. und dauert bis heute.',{plain:1}),
+ tick('In welchem Jahr leben wir ungefähr? Tippe auf den passenden Strich.',2000,'2026 liegt ganz nah bei 2000 n. Chr.',{hide:[2000]}),
+ {...mc('Welche Jahreszahl gehört an die rote Markierung?',['2000 v. Chr.','2000 n. Chr.','1000 v. Chr.','3000 v. Chr.'],'Die Markierung liegt zwei große Striche links von Christi Geburt.'),f:()=>tl({mark:-2000,hide:[-4000,-3000,-2000,-1000]})},
+ {...mc('Welche Jahreszahl gehört an die rote Markierung?',['1000 n. Chr.','1000 v. Chr.','500 n. Chr.','1500 n. Chr.'],'Die Markierung liegt einen großen Strich rechts von Christi Geburt.'),f:()=>tl({mark:1000,hide:[500,1000,1500,2000]})}];
+const ep=(t,i,e)=>({k:'line',q:'In welche Epoche gehört das? Tippe auf den Zeitstrahl.',big:t,f:()=>tl({zone:'ep'}),a:[EP[i][0].split('/')[0]==='Altertum'?EP[i][0]:EP[i][0]],e,say:z=>`Du hast ${z} getippt.`});
+const EPO=[ep('Menschen leben als Jäger und Sammler',0,'In der Frühgeschichte entwickelten sich die Menschen von Jägern und Sammlern zu sesshaften Bauern.'),ep('Die ersten Bauern werden sesshaft',0,'Das geschah in der Frühgeschichte, vor 3000 v. Chr.'),ep('Es gibt noch keine Schrift',0,'Für die Frühgeschichte gibt es keine schriftlichen Quellen, nur gegenständliche.'),ep('Das Jahr 3500 v. Chr.',0,'Die Frühgeschichte reicht bis etwa 3000 v. Chr.'),
+ ep('In Ägypten wird die Schrift erfunden',1,'Mit den frühen Hochkulturen um 3000 v. Chr. beginnt das Altertum.'),ep('Hochkulturen der Griechen und Römer',1,'Ab 1000 v. Chr. folgten im Altertum die Hochkulturen der Griechen und Römer.'),ep('Sonnenuhr aus Marmor, um 100 n. Chr.',1,'Das Altertum reicht bis etwa 500 n. Chr.'),ep('Schlacht bei Issos, 333 v. Chr.',1,'Das Altertum dauert von etwa 3000 v. Chr. bis 500 n. Chr.'),ep('Gründung Roms, 753 v. Chr.',1,'Das Altertum dauert von etwa 3000 v. Chr. bis 500 n. Chr.'),
+ ep('Adlige und Ritter bauen Burgen',2,'Im Mittelalter entstanden Burgen, Städte und Klöster.'),ep('Städte und Klöster entwickeln sich',2,'Das gehört ins europäische Mittelalter, etwa 500 bis 1500 n. Chr.'),ep('Das Jahr 800 n. Chr.',2,'Das Mittelalter dauert von etwa 500 bis 1500 n. Chr.'),ep('Das Jahr 1200 n. Chr.',2,'Das Mittelalter dauert von etwa 500 bis 1500 n. Chr.'),
+ ep('Kolumbus fährt nach Amerika',3,'Die Neuzeit beginnt um 1500. Die Fahrt des Kolumbus 1492 zählt laut Buch schon zu den Entdeckungen der Neuzeit.'),ep('Erfindung der Elektrizität',3,'Wichtige Erfindungen und Entdeckungen fallen in die Neuzeit.'),ep('Sanduhr aus Portugal, ca. 1517',3,'Die Neuzeit beginnt um 1500.'),ep('Mechanischer Wecker, ca. 1980',3,'Die Neuzeit dauert bis heute.'),ep('Mondlandung 1969',3,'Die Neuzeit dauert von etwa 1500 bis heute.'),ep('Heute',3,'Wir leben in der Neuzeit.')];
+
+const KAL=[mc('Was ist der Ausgangspunkt der christlichen Zeitrechnung?',['die Geburt von Jesus Christus','die Gründung der Stadt Rom','die Erschaffung der Welt','die Auswanderung Mohammeds nach Medina'],'Daher kommen die Abkürzungen v. Chr. und n. Chr.'),
+ mc('Was ist der Ausgangspunkt des jüdischen Kalenders?',['die Erschaffung der Welt','die Geburt von Jesus Christus','die Gründung der Stadt Rom','der Bau von Stonehenge'],'Sie wurde für das Jahr 3761 v. Chr. unserer Zeitrechnung ermittelt.'),
+ mc('Was war für die Römer der Ausgangspunkt ihres Kalenders?',['die Gründung der Stadt Rom','die Geburt von Jesus Christus','die Erschaffung der Welt','der Beginn des Mittelalters'],'Rom soll der Sage nach im Jahr 753 v. Chr. gegründet worden sein.'),
+ mc('Was ist der Ausgangspunkt der islamischen Zeitrechnung?',['die Auswanderung des Propheten Mohammed nach Medina','die Gründung der Stadt Rom','die Erschaffung der Welt','die Erfindung der Schrift'],'Das war im Jahr 622 n. Chr.'),
+ mc('Was bedeutet die Abkürzung v. Chr.?',['vor Christi Geburt','von Christus','viele Chroniken','vor der Chronik'],'n. Chr. bedeutet entsprechend: nach Christi Geburt.'),
+ mc('Wonach richteten sich die frühesten Kalender?',['nach dem Lauf von Sonne, Mond und Sternen','nach den Regierungsjahren der Bürgermeister','nach der Erfindung der Uhr','nach den Ferien'],'Die frühesten Versuche, die Zeit zu messen, gingen von astronomischen Beobachtungen aus.'),
+ mc('Was konnte man in Stonehenge mithilfe der Steine bestimmen?',['den Sommeranfang und den Winteranfang','die genaue Uhrzeit','das Geburtsjahr von Jesus','die Entfernung zum Mond'],'An der Sommersonnenwende fällt das Sonnenlicht durch bestimmte Steinbögen.'),
+ mc('Manche Kulturen hatten keinen festen Ausgangspunkt für ihre Zeitrechnung. Wie zählten sie die Jahre?',['immer neu ab dem Beginn der Herrschaft eines neuen Königs','gar nicht','rückwärts bis null','nach der Zahl der Ernten im Dorf'],'Mit jedem neuen König begann die Zählung von vorn.'),
+ num('Welches Jahr ist 2026 im römischen Kalender?',[2778,2779],'So rechnet das Buch: 2017 entspricht dem römischen Jahr 2769. Der Unterschied beträgt 752 Jahre. Also 2026 + 752 = 2778. So steht es auch im Heft.','Im Buch entspricht 2017 dem Jahr 2769. Wie groß ist der Unterschied?'),
+ num('Welches Jahr ist 2026 im jüdischen Kalender?',[5786,5787],'So rechnet das Buch: 2017 entspricht dem jüdischen Jahr 5777. Der Unterschied beträgt 3760 Jahre. Also 2026 + 3760 = 5786.','Im Buch entspricht 2017 dem Jahr 5777. Wie groß ist der Unterschied?'),
+ num('Welches Jahr ist 2026 in der islamischen Zeitrechnung? Regel: 33/32 × (christliches Jahr − 622). Lass die Stellen hinter dem Komma weg.',[1447,1448],'2026 − 622 = 1404. Dann 1404 : 32 × 33 = 1447,8… Das ist das Jahr 1447.','Erst 2026 − 622 rechnen. Das Ergebnis durch 32 teilen und mit 33 malnehmen.'),
+ num('Kolumbus entdeckte Amerika 1492 n. Chr. Welches Jahr war das im römischen Kalender?',[2244,2245],'1492 + 752 = 2244.','Rechne wie bei 2026: plus 752.'),
+ num('Die Berliner Mauer fiel 1989 n. Chr. Welches Jahr war das im jüdischen Kalender?',[5749,5750],'1989 + 3760 = 5749.','Rechne wie bei 2026: plus 3760.'),
+ mc('Welche Zeitrechnung beginnt am spätesten?',['die islamische','die jüdische','die römische','die christliche'],'Reihenfolge der Ausgangspunkte: 3761 v. Chr. (jüdisch), 753 v. Chr. (römisch), Christi Geburt (christlich), 622 n. Chr. (islamisch).')];
+
+const CHK=[mc('Was sind geschichtliche Quellen?',['alles Überlieferte, das uns Informationen über die Vergangenheit liefert','nur Bücher, die Historiker heute schreiben','Stellen, an denen ein Fluss entspringt','nur Dinge, die älter als 1000 Jahre sind'],'Quellen können Gegenstände, Texte, Bilder, Erzählungen, Bräuche oder Aufnahmen sein.'),
+ tf('Für die Frühgeschichte gibt es viele Schriftquellen.',false,'Für die Frühgeschichte gibt es keine schriftlichen Quellen. Man hat aber gegenständliche Quellen gefunden.'),
+ tf('Eltern und Großeltern können mündliche Quellen sein.',true,'Sie können erzählen, woran du dich selbst nicht erinnerst.'),
+ tf('Eine Sanduhr von 1517 ist eine gegenständliche Quelle.',true,'Zeitmesser wie Sanduhr, Sonnenuhr oder Wecker sind Überreste, also gegenständliche Quellen.'),
+ tf('Ohne Quellen wüssten wir nichts über die Vergangenheit.',true,'Alles, was wir über früher wissen, stammt aus Quellen.'),
+ tf('Ein Foto ist eine Schriftquelle.',false,'Ein Foto ist eine Bildquelle.'),
+ tf('Überreste nennt man auch gegenständliche Quellen.',true,'Dazu gehören Waffen, Knochen, Fossilien, Gebäude und Ruinen.'),
+ mc('Du willst die Einschulung deines Vaters erforschen. Welche Quelle hilft dir nicht?',['ein Fossil','Fotos von der Einschulung','ein Interview mit dem Vater','Glückwunschkarten'],'Ein Fossil ist ein Überrest aus sehr viel älterer Zeit.'),
+ mc('Welche Quellen helfen dir, deine Familiengeschichte zu erforschen?',['Fotos, Geburtsurkunden, Briefe, Tagebücher und Erzählungen','nur Bücher aus der Bücherei','nur das Internet','nur Funde aus der Steinzeit'],'Neben mündlichen Quellen gibt es Fotos, Dokumente, Briefe, Tagebücher und Erinnerungsstücke.'),
+ mc('Zu welcher Quellenart gehört Stonehenge?',['Überrest','Schriftquelle','mündliche Quelle','Tradition'],'Stonehenge ist ein Bauwerk, das übrig geblieben ist.'),
+ mc('Du trägst eine Quelle in den Zeitstrahl ein. Welche drei Angaben notierst du?',['Name, Entstehungsjahr und Quellenart','Farbe, Größe und Gewicht','Finder, Preis und Museum','Seite, Zeile und Buchtitel'],'So habt ihr es auf dem Arbeitsblatt zum Zeitstrahl gemacht.')];
+
+const WERK=[order('Du gestaltest eine Zeitleiste. Tippe die Arbeitsschritte in der richtigen Reihenfolge an.',['Thema festlegen','Zeitleiste in passender Größe zeichnen','Wichtige Ereignisse suchen und exakt eintragen','Informationen, Bilder und Verzierungen ergänzen'],'So steht es auf deinem Forscherblatt.'),
+ order('Tippe die Epochen in der richtigen Reihenfolge an. Beginne mit der ältesten.',['Frühgeschichte','Altertum/Antike','Mittelalter','Neuzeit'],'Die Vergangenheit wird in diese vier großen Zeitabschnitte eingeteilt.'),
+ order('Tippe die Ereignisse in der richtigen Reihenfolge an. Beginne mit dem ältesten.',['Erster Weltkrieg','Gründung von zwei deutschen Staaten','Mondlandung','Öffnung der Berliner Mauer','Gründung der EU'],'1914–1918, 1949, 1969, 1989/90, 1993.'),
+ mc('Wozu dient eine Zeitleiste?',['Ein Thema wird übersichtlich zusammengestellt und präsentiert.','Sie ersetzt alle Quellen.','Sie zeigt, wie spät es ist.','Sie misst die Länge eines Lebens in Metern.'],'Auf einen Blick sieht man, was wann geschah und was vorher oder nachher war.'),
+ mc('Was ist eine Biografie?',['die Lebensgeschichte eines Menschen','ein Buch über Tiere','eine Sammlung von Landkarten','ein anderes Wort für Kalender'],'Auch deine Biografie ist ein kurzer Abschnitt der Vergangenheit.'),
+ mc('Wenn du deine Familiengeschichte untersuchst, betrachtest du mehrere …',['Generationen','Epochen','Kalender','Kontinente'],'Dabei verbindet sich dein Leben mit Ereignissen, die vor deiner Geburt liegen.'),
+ mc('Was sind Epochen?',['große Zeitabschnitte, in die Historiker die Vergangenheit einteilen','besonders alte Uhren','Feste, die jedes Jahr gefeiert werden','Erzählungen von Großeltern'],'Die vier Epochen heißen Frühgeschichte, Altertum, Mittelalter und Neuzeit.'),
+ mc('Welches große Ereignis veränderte 1990 das Leben vieler Familien in Deutschland?',['die Vereinigung der beiden deutschen Staaten','die Mondlandung','die Entdeckung Amerikas','die Gründung Roms'],'Biografien sind immer auch mit den größeren Ereignissen ihrer Zeit verbunden.'),
+ mc('Worauf musst du beim Eintragen der Ereignisse in die Zeitleiste besonders achten?',['dass jedes Ereignis exakt bei seiner Jahreszahl steht','dass alle Ereignisse links stehen','dass die Schrift möglichst bunt ist','dass möglichst wenig eingetragen wird'],'Nur dann stimmen die Reihenfolge und die Abstände.'),
+ mc('Geschichte besteht nicht nur aus Kriegen und Entdeckungen. Woraus besteht die Vergangenheit zum viel größeren Teil?',['aus dem alltäglichen Leben von Menschen und ihren Familien','aus Sagen und Märchen','aus Königen und Kaisern','aus Naturkatastrophen'],'Auch du, deine Familie und deine Freunde sind ein Teil davon.'),
+ tf('An jedes Erlebnis aus deinem Leben kannst du dich selbst erinnern.',false,'Deshalb brauchst du Quellen, zum Beispiel Eltern und Großeltern als mündliche Quellen.'),
+ mc('Was verändert das Leben einer Familie besonders stark?',['zum Beispiel ein Umzug, eine Heirat oder die Flucht vor einem Krieg','das Wetter am Wochenende','ein neuer Stundenplan','eine neue Folge der Lieblingsserie'],'Solche Ereignisse sind tiefe Einschnitte in Biografie und Familiengeschichte.')];
+
+const FORSCH=[open('Erkläre','Warum ist es für Menschen wichtig, die eigene Biografie und Familiengeschichte zu kennen?','Die Vergangenheit hat eine große Bedeutung für die Gegenwart. Wer seine Familiengeschichte kennt, versteht besser, warum er in dieser Stadt wohnt, diese Schule besucht und so lebt, wie er lebt. Wichtige Entscheidungen und Ereignisse der Familie wirken bis heute.',['Ich habe gesagt, dass die Vergangenheit die Gegenwart erklärt.','Ich habe ein Beispiel genannt, etwa Wohnort oder Schule.']),
+ open('Vermute','Warum ist das Alltagsleben einfacher Menschen und Familien für Historiker interessant?','Die Vergangenheit besteht zum größten Teil aus dem Alltag der Menschen, nicht nur aus Kriegen und Entdeckungen. Nur wer den Alltag kennt, weiß, wie die meisten Menschen wirklich gelebt haben. Außerdem zeigt der Alltag, wie große Ereignisse das Leben der Familien verändert haben.',['Der Alltag ist der größte Teil der Vergangenheit.','Er zeigt, wie die Menschen wirklich lebten.']),
+ open('Erkläre','Warum gibt es auf der Erde unterschiedliche Kalender?','Jede Kultur oder Religion hat als Ausgangspunkt ein Ereignis gewählt, das für sie besonders wichtig war. Christen zählen ab der Geburt Jesu, Juden ab der Erschaffung der Welt, die Römer zählten ab der Gründung Roms und Muslime zählen ab der Auswanderung Mohammeds nach Medina. Deshalb hat dasselbe Jahr verschiedene Jahreszahlen.',['Verschiedene Kulturen haben verschiedene Ausgangspunkte.','Ich habe mindestens zwei Beispiele genannt.']),
+ open('Begründe','Warum ist eine Zeitleiste wichtig für den Geschichtsunterricht?','Auf einer Zeitleiste sieht man auf einen Blick, in welcher Reihenfolge Ereignisse geschehen sind und wie viel Zeit dazwischen liegt. Man kann Ereignisse und Quellen den Epochen zuordnen und behält bei vielen Jahrtausenden den Überblick.',['Reihenfolge und Abstände werden sichtbar.','Man kann Ereignisse den Epochen zuordnen.']),
+ open('Erkläre','Für die Frühgeschichte gibt es keine Schriftquellen. Woher wissen wir trotzdem etwas über diese Zeit?','Die Schrift wurde erst um 3000 v. Chr. in Ägypten erfunden. Aus der Zeit davor gibt es aber gegenständliche Quellen, also Überreste wie Werkzeuge, Waffen, Knochen oder Bauwerke. Historiker untersuchen diese Funde und ziehen daraus Schlüsse.',['Es gab noch keine Schrift.','Gegenständliche Quellen oder Überreste liefern die Informationen.']),
+ open('Beurteile','Dein Opa erzählt von seiner Einschulung vor 60 Jahren. Ist das eine verlässliche Quelle?','Die Erzählung ist eine wertvolle mündliche Quelle, denn Opa war selbst dabei. Aber Erinnerungen können nach so langer Zeit lückenhaft sein oder sich verändert haben. Deshalb sollte man sie mit anderen Quellen vergleichen, zum Beispiel mit Fotos oder einem Zeugnis.',['Ich habe gesagt, was für die Quelle spricht.','Ich habe gesagt, was unsicher ist.','Ich habe vorgeschlagen, mit anderen Quellen zu vergleichen.']),
+ open('Vergleiche','Vergleiche die Sonnenuhr aus Marmor (um 100 n. Chr.) mit dem mechanischen Wecker (ca. 1980).','Gemeinsamkeiten: Beide messen die Zeit, und beide sind gegenständliche Quellen. Unterschiede: Die Sonnenuhr stammt aus dem Altertum, der Wecker aus der Neuzeit. Die Sonnenuhr funktioniert nur bei Sonnenschein, der Wecker auch nachts und er kann klingeln.',['Ich habe mindestens eine Gemeinsamkeit genannt.','Ich habe mindestens einen Unterschied genannt.'])];
+
+const MEM=[['Biografie','Lebensgeschichte eines Menschen'],['Quelle','liefert Informationen über die Vergangenheit'],['Epoche','großer Zeitabschnitt der Geschichte'],['Generation','Altersstufe in der Familie: Großeltern, Eltern, Kinder'],['Kalender','teilt die Zeit in Jahre, Monate und Tage'],['Historiker','erforscht die Vergangenheit'],['v. Chr.','vor Christi Geburt'],['Zeitleiste','zeigt Ereignisse in der richtigen Reihenfolge'],['sesshaft','an einem festen Ort wohnen'],['Überrest','Gegenstand, der aus der Vergangenheit übrig ist'],['Tradition','Brauch oder Fest, das immer wieder gefeiert wird'],['mündliche Quelle','Erzählung, zum Beispiel von Oma']];
+
+const TOP=[
+{t:'Quellen',sub:'Woher wir wissen, was früher war',merk:`<ul><li><b>Geschichtliche Quellen</b> sind alles Überlieferte, das uns Informationen über die Vergangenheit liefert. Ohne Quellen wüssten wir nichts über die Vergangenheit.</li><li><b>Bildquellen:</b> Gemälde, Fotos, Zeichnungen</li><li><b>Schriftquellen:</b> Briefe, Urkunden, Akten, Papyrus, Tagebücher</li><li><b>Überreste</b> (gegenständliche Quellen): Waffen, Fossilien, Knochen, Gebäude, Ruinen</li><li><b>Mündliche Quellen:</b> Sagen, Lebenserinnerungen</li><li><b>Traditionen:</b> Weihnachten, Ostern, Geburtstag, Tag der Deutschen Einheit, Dorffest</li><li><b>Elektronische Quellen:</b> alte CDs, Filme</li><li>Für die Frühgeschichte gibt es keine Schriftquellen, nur gegenständliche Quellen.</li></ul>`},
+{t:'Zeitrechnung',sub:'Kalender und Jahreszahlen',merk:`<ul><li><b>v. Chr.</b> heißt vor Christi Geburt, <b>n. Chr.</b> nach Christi Geburt.</li><li>Vor Christus gilt: Je größer die Zahl, desto länger ist es her. 3000 v. Chr. war früher als 1000 v. Chr.</li><li>Die frühesten Kalender richteten sich nach Sonne, Mond und Sternen. In <b>Stonehenge</b> konnte man Sommer- und Winteranfang bestimmen.</li><li><b>Christlich:</b> ab der Geburt von Jesus Christus</li><li><b>Jüdisch:</b> ab der Erschaffung der Welt (3761 v. Chr.). 2026 ist das Jahr 5786.</li><li><b>Römisch:</b> ab der Gründung Roms (753 v. Chr.). 2026 ist das Jahr 2778.</li><li><b>Islamisch:</b> ab der Auswanderung Mohammeds nach Medina (622 n. Chr.). Regel: 33/32 × (christliches Jahr − 622). 2026 ist das Jahr 1447.</li><li>Manche Kulturen zählten immer neu ab dem Beginn der Herrschaft eines Königs.</li></ul>`},
+{t:'Epochen und Zeitstrahl',sub:'Die vier großen Zeitabschnitte',merk:()=>`<div class="fig">${tl()}</div><ul><li><b>Frühgeschichte:</b> vom Beginn der Menschheitsgeschichte bis ca. 3000 v. Chr. Aus Jägern und Sammlern werden sesshafte Bauern. Keine Schriftquellen.</li><li><b>Altertum/Antike:</b> ca. 3000 v. Chr. bis 500 n. Chr. Hochkultur in Ägypten mit der Erfindung der Schrift, ab 1000 v. Chr. Griechen und Römer.</li><li><b>Mittelalter:</b> ca. 500 bis 1500 n. Chr. Adlige und Ritter bauen Burgen, Städte und Klöster entstehen.</li><li><b>Neuzeit:</b> ab ca. 1500 bis heute. Wichtige Erfindungen und Entdeckungen, zum Beispiel die Fahrt des Kolumbus nach Amerika und die Elektrizität.</li></ul>`},
+{t:'Meine Geschichte',sub:'Biografie, Familie, Zeitleiste',merk:`<ul><li>Die <b>Biografie</b> ist die Lebensgeschichte eines Menschen.</li><li>Wer seine Familiengeschichte untersucht, betrachtet mehrere <b>Generationen</b>.</li><li>Eltern, Geschwister und Großeltern sind <b>mündliche Quellen</b>. Dazu kommen Fotos, Geburts- und Heiratsurkunden, Briefe, Tagebücher und Erinnerungsstücke.</li><li>Die Vergangenheit hilft, die Gegenwart zu verstehen: Warum wohne ich hier? Warum besuche ich diese Schule?</li><li>Biografien hängen mit großen Ereignissen zusammen, zum Beispiel mit der Vereinigung der beiden deutschen Staaten 1990 oder mit der Flucht vor einem Krieg.</li><li><b>Zeitleiste gestalten:</b> 1. Thema festlegen. 2. Zeitleiste in passender Größe zeichnen. 3. Wichtige Ereignisse suchen und exakt eintragen. 4. Informationen, Bilder und Verzierungen ergänzen.</li><li>Eine Zeitleiste stellt ein Thema übersichtlich zusammen und präsentiert es.</li></ul>`}];
+const MS=[{t:'Quellen-Sortierer',sub:'14 Fundstücke blitzschnell einordnen',top:0,q:()=>take(SRC,14).map(sortT)},
+ {t:'Quellen-Check',sub:'Stimmt das? 9 Aussagen und Fragen',top:0,q:()=>take(CHK,9)},
+ {t:'Vorher oder nachher?',sub:'Duell der Jahreszahlen, 10 Runden',top:1,q:()=>take(DU,10).map(duelT)},
+ {t:'Kalender-Maschine',sub:'Vier Zeitrechnungen umrechnen',top:1,q:()=>[...take(KAL.filter(t=>t.k==='pick'),5),...take(KAL.filter(t=>t.k==='num'),4)]},
+ {t:'Zeitstrahl-Treffer',sub:'Jahreszahlen auf dem Zeitstrahl finden',top:2,q:()=>take(TICK,9)},
+ {t:'Epochen-Sprung',sub:'12 Ereignisse in die richtige Epoche schicken',top:2,q:()=>take(EPO,12)},
+ {t:'Begriffe-Memory',sub:'6 Fachbegriffe und ihre Erklärungen',top:3,mem:1},
+ {t:'Zeitleisten-Werkstatt',sub:'Reihenfolgen und Wissen zur Familiengeschichte',top:3,q:()=>[...WERK.slice(0,3),...take(WERK.slice(3),6)]},
+ {t:'Forscherfragen',sub:'4 Fragen zum Erklären und Beurteilen',top:4,q:()=>take(FORSCH,4)}];
+
+/* ---------- Spielablauf ---------- */
+let R=null,G=null;
+const K={
+pick:{html(t){t._o=t.ns?t.o.map((_,i)=>i):shuffle(t.o.map((_,i)=>i));return `<div class="opts ${t.cols===2?'c2':''} ${t.duel?'duel':''}">${t._o.map(i=>`<button class="opt" data-i="${i}">${t.o[i]}</button>`).join('')}</div>`},
+ click(e,t){const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i,ok=i===t.a;$$('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===t.a)x.classList.add('good')});if(!ok)b.classList.add('bad');
+  if(ok&&t.fast){R.ans=true;score(t,true);setTimeout(()=>R&&next(),650)}else finish(ok,t)}},
+line:{html(){return `<p class="hint">Tippe direkt auf den Zeitstrahl.</p>`},
+ click(e,t){const z=e.target.closest('.fig [data-z]');if(!z)return;const ok=t.a.includes(z.dataset.z);if(!ok)z.classList.add('bad');$$('.fig [data-z]').forEach(x=>t.a.includes(x.dataset.z)&&x.classList.add('good'));finish(ok,t,ok||!t.say?'':t.say(z.dataset.z))}},
+num:{html(t){return `<div class="num"><input id="nv" type="number" inputmode="numeric" aria-label="Deine Jahreszahl"><button class="btn" id="chk">Prüfen</button></div>${t.hint?`<button class="link" id="tip" style="margin-top:12px">Tipp anzeigen</button>`:''}`},
+ click(e,t){if(e.target.id==='tip'){e.target.outerHTML=`<p class="hint">${t.hint}</p>`;return}if(e.target.id!=='chk')return;const v=parseInt($('#nv').value);if(isNaN(v))return;$('#nv').disabled=true;e.target.remove();const ok=t.a.includes(v);finish(ok,t,ok?'':`Richtig ist: ${t.a[0]}.`)}},
+order:{html(t){t._o=shuffle(t.o.map((_,i)=>i));if(t._o.every((v,i)=>v===i))t._o.reverse();t._q=[];return `<div class="opts">${t._o.map(i=>`<button class="opt ord" data-i="${i}" data-n="">${t.o[i]}</button>`).join('')}</div><button class="btn" id="chk" disabled>Prüfen</button>`},
+ click(e,t){const b=e.target.closest('.ord');
+  if(b){const i=+b.dataset.i,p=t._q.indexOf(i);p<0?t._q.push(i):t._q.splice(p,1);$$('.ord').forEach(x=>{const p=t._q.indexOf(+x.dataset.i);x.dataset.n=p<0?'':p+1});$('#chk').disabled=t._q.length<t.o.length;return}
+  if(e.target.id==='chk'){const ok=t._q.every((v,i)=>v===i);$$('.ord').forEach(x=>{x.disabled=true;x.classList.add(t._q.indexOf(+x.dataset.i)===+x.dataset.i?'good':'bad')});e.target.remove();finish(ok,t,ok?'':'<ol>'+t.o.map(x=>`<li>${x}</li>`).join('')+'</ol>')}}},
+open:{html(){return `<label class="hint" for="oa">Schreibe deine Antwort hier oder ins Heft. Erst danach die Lösung ansehen.</label><textarea id="oa" rows="4"></textarea><button class="btn" id="sol">Musterlösung zeigen</button>`},
+ click(e,t){if(e.target.id==='sol'){e.target.remove();$('#fb').innerHTML=`<div class="fb"><b>Musterlösung</b><p>${t.m}</p><p class="hint">Vergleiche ehrlich. Hast du das?</p><ul>${t.p.map(x=>`<li>${x}</li>`).join('')}</ul><div class="rate"><button class="btn" data-rate="1">Hatte ich</button><button class="btn ghost" data-rate="0">Noch nicht ganz</button></div></div>`;$('#fb').scrollIntoView({block:'nearest'});return}
+  const r=e.target.closest('[data-rate]');if(r){R.ans=true;score(t,r.dataset.rate==='1');next()}}}
+};
+const PRAISE=['Richtig!','Genau!','Stimmt!','Volltreffer!'];
+function score(t,ok){if(ok){if(!t.r)R.ok++;R.streak++;R.best=Math.max(R.best,R.streak)}else R.streak=0}
+function finish(ok,t,sol){R.ans=true;score(t,ok);const again=!ok&&!t.r;if(again)R.q.push({...t,r:1});
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?pick(PRAISE):'Noch nicht richtig.'}</b>${sol?`<div>${sol}</div>`:''}<p>${t.e||''}</p>${again?'<p class="again">Diese Aufgabe kommt am Ende noch einmal.</p>':''}<button class="btn" data-act="next">Weiter</button></div>`;$('#fb').scrollIntoView({block:'nearest'})}
+function start(q,done){R={q:q.map(t=>({...t})),i:0,ok:0,n:q.length,done,streak:0,best:0};show()}
+const bar=(i,n,extra)=>`<header class="bar"><button class="back" data-act="home" aria-label="Abbrechen und zurück">←</button><div class="track"><i style="width:${i/n*100}%"></i></div><span class="cnt">${extra}</span></header>`;
+function show(){const t=R.q[R.i];R.ans=false;
+ app.innerHTML=bar(R.i,R.q.length,R.streak>1?`Serie ${R.streak}`:`${R.i+1}/${R.q.length}`)+`<main class="task">${t.k==='open'?`<p class="op"><b>${t.op}:</b> ${OPS[t.op]}</p>`:''}<h2>${t.q}</h2>${t.big?`<div class="big">${t.big}</div>`:''}${t.f?`<div class="fig">${t.f()}</div>`:''}${K[t.k].html(t)}<div id="fb"></div></main>`;window.scrollTo(0,0)}
+function next(){R.i++;R.i<R.q.length?show():result()}
+function logIt(name,txt){const d=new Date();P.log.unshift({t:`${d.getDate()}.${d.getMonth()+1}.`,name,txt});P.log=P.log.slice(0,15);save()}
+function result(){const r=R.done(R.ok,R.n,R.best);app.innerHTML=`<main class="res"><p class="eye">${r.title}</p><div class="bigno">${R.ok} von ${R.n}</div><p>beim ersten Versuch richtig${R.best>2?` · längste Serie: ${R.best}`:''}</p>${r.html}<button class="btn ghost" data-act="home">Zur Zeitmaschine</button></main>`;R=null;window.scrollTo(0,0)}
+function award(i,pass,need){if(!pass)return `<p>Für das Fundstück brauchst du ${need} richtige Antworten. Schau noch einmal auf die Merkkarte und starte einen neuen Versuch.</p>`;const neu=!P.got[i];P.got[i]=1;save();return find(i,1)+`<p>${neu?'Neues Fundstück für dein Museum':'Dieses Fundstück hast du schon'}: <b>${FIND[i][0]}</b></p>`}
+function mission(i){const m=MS[i];if(m.mem)return memory(i);
+ start(m.q(),(ok,n)=>{const need=Math.ceil(n*.7),pass=ok>=need;logIt(m.t,`${ok} von ${n}`);return{title:m.t,html:award(i,pass,need)+`<button class="btn" data-act="mission" data-i="${i}">${pass?'Noch eine Runde mit neuen Aufgaben':'Neuer Versuch'}</button>`}})}
+function probe(){const q=[...take(SRC,3).map(sortT),...take(CHK,2),...take(DU,2).map(duelT),...take(KAL.filter(t=>t.k==='pick'),2),pick(KAL.filter(t=>t.k==='num')),...take(TICK,2),...take(EPO,2),WERK[0],pick(WERK.slice(1)),pick(FORSCH)];
+ start(q,(ok,n)=>{const pc=Math.round(ok/n*100);logIt('Probe-Arbeit',`${ok} von ${n}`);return{title:'Probe-Arbeit',html:`<p>${pc>=85?'Du bist gut vorbereitet.':pc>=65?'Das meiste sitzt. Wiederhole die Missionen, bei denen du gezögert hast.':'Da ist noch Luft nach oben. Lies die Merkkarten und spiele die Missionen noch einmal.'}</p><button class="btn" data-act="probe">Neue Probe-Arbeit</button>`}})}
+function memory(i){const prs=take(MEM,6);G={i,cards:shuffle(prs.flatMap((p,n)=>[{n,t:p[0],k:1},{n,t:p[1],k:0}])),open:[],done:[],moves:0,lock:false};memShow()}
+function memShow(){app.innerHTML=bar(G.done.length,6,`Züge: ${G.moves}`)+`<main class="task"><h2>Finde zu jedem Fachbegriff die passende Erklärung.</h2><div class="mem">${G.cards.map((c,j)=>{const d=G.done.includes(c.n),up=d||G.open.includes(j);return `<button class="mc ${up?'up':''} ${d?'ok':''} ${c.k?'term':''}" data-m="${j}" ${up?'disabled':''} aria-label="${up?c.t:'verdeckte Karte'}">${up?c.t:''}</button>`}).join('')}</div></main>`}
+function memClick(j){if(G.lock||G.open.includes(j))return;G.open.push(j);if(G.open.length<2)return memShow();G.moves++;const[a,b]=G.open.map(x=>G.cards[x]);
+ if(a.n===b.n){G.done.push(a.n);G.open=[];memShow();if(G.done.length===6)setTimeout(()=>{if(!G)return;const mv=G.moves,i=G.i;G=null;logIt('Begriffe-Memory',`${mv} Züge`);app.innerHTML=`<main class="res"><p class="eye">Begriffe-Memory</p><div class="bigno">${mv} Züge</div><p>${mv<=9?'Stark. Fast ohne Umwege.':mv<=14?'Alle Paare gefunden.':'Alle Paare gefunden. Mit weniger Zügen klappt es beim nächsten Mal.'}</p>${award(i,true)}<button class="btn" data-act="mission" data-i="${i}">Noch eine Runde mit neuen Begriffen</button><button class="btn ghost" data-act="home">Zur Zeitmaschine</button></main>`},700)}
+ else{G.lock=true;memShow();setTimeout(()=>{if(!G)return;G.open=[];G.lock=false;memShow()},1300)}}
+
+/* ---------- Seiten ---------- */
+const DAYS=[['Montag',[0,1]],['Mittwoch',[2,3]],['Donnerstag',[4]]];
+function msCard(i){const m=MS[i];return `<button class="ms" data-act="mission" data-i="${i}">${find(i,P.got[i])}<span><b>${m.t}</b><small>${m.sub}</small></span><em>${P.got[i]?'geschafft':''}</em></button>`}
+function home(){R=G=null;const now=new Date(),days=Math.round((new Date(2026,11,11)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+ const cd=days>1?`Noch ${days} Tage bis zur Arbeit am Freitag`:days===1?'Morgen ist die Arbeit':days===0?'Heute ist die Arbeit. Viel Erfolg!':'Die Arbeit ist geschrieben',today={4:0,2:1,1:2}[days];
+ const got=MS.filter((_,i)=>P.got[i]).length;
+ app.innerHTML=`<div class="top"><p class="eye">Geschichte · Klasse 5 · Begegnungen mit der Vergangenheit</p><h1>Zeitmaschine Geschichte</h1><p class="cd">${cd}</p></div>
+<div class="shelf"><p>Dein Museum: ${got} von 9 Fundstücken. Jede geschaffte Mission bringt ein Fundstück.</p><div class="finds">${FIND.map((_,i)=>find(i,P.got[i])).join('')}</div></div>
+${DAYS.map(([d,tops],di)=>`<section class="sec"><h2>${d}${di===today?' <small>heute dran</small>':''}</h2>${tops.map(ti=>ti<4?`<p>${TOP[ti].t}: ${TOP[ti].sub}</p><div class="list"><button class="ms mk" data-act="merk" data-i="${ti}"><b>Merkkarte ${TOP[ti].t}</b><span>lesen</span></button>${MS.map((m,i)=>m.top===ti?msCard(i):'').join('')}</div>`:`<p>Jetzt wird erklärt, begründet und beurteilt. Danach die Probe.</p><div class="list">${msCard(8)}<button class="ms" data-act="probe"><svg viewBox="0 0 40 40" class="find got"><circle cx="20" cy="20" r="14"/><path d="M20 10v10l7 5"/></svg><span><b>Probe-Arbeit</b><small>17 Aufgaben quer durch alle Themen</small></span><em></em></button></div>`).join('')}</section>`).join('')}
+<section class="sec"><h2>Logbuch</h2>${P.log.length?`<div class="log">${P.log.map(e=>`<div><span>${e.t}</span><b>${e.name}</b><span>${e.txt}</span></div>`).join('')}</div>`:'<p>Nach jeder Mission steht hier, wann sie gespielt wurde und wie sie lief.</p>'}</section>
+<p class="foot">Dienstag ist frei für Erdkunde. <button class="link" data-act="reset">Fortschritt zurücksetzen</button></p>`;window.scrollTo(0,0)}
+function merk(i){const t=TOP[i];app.innerHTML=`<header class="bar"><button class="back" data-act="home" aria-label="Zur Übersicht">←</button><h1>${t.t}</h1></header><div class="merk">${typeof t.merk==='function'?t.merk():t.merk}</div><div class="list" style="margin-top:16px">${MS.map((m,j)=>m.top===i?msCard(j):'').join('')}</div>`;window.scrollTo(0,0)}
+const ACT={home,next,probe,merk:b=>merk(+b.dataset.i),mission:b=>mission(+b.dataset.i),
+ reset(b){if(b.dataset.sure){P={got:{},log:[]};save();home()}else{b.dataset.sure=1;b.textContent='Wirklich alles löschen? Dann noch einmal tippen.'}}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a){ACT[a.dataset.act](a);return}const m=e.target.closest('[data-m]');if(m&&G){memClick(+m.dataset.m);return}if(R&&!R.ans)K[R.q[R.i].k].click(e,R.q[R.i])});
+home();
+</script>
+</body>
+</html>
